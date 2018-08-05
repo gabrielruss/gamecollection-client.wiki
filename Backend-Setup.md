@@ -34,32 +34,6 @@ GraphQL database proxy that turns your database into a GraphQL API. This API pro
 6. Create index.js as an entry point
 7. “yarn add graphql-yoga” to install graphql-yoga
 
-# Let’s Write Some GraphQL
-## Queries
-1. Create a “/resolvers” directory under “/src”. This is the place where you will put all of your GraphQL resolver functions
-2. Create a schema.graphql file. This will house your GraphQL schema definitions\
-
-To get the idea of how this will flow, start by creating a very simple Query that will return a string.
-
-Setup your index.js file like this:
-
-```
-const { GraphQLServer } = require('graphql-yoga')
-
-const Query = require('./resolvers/Query')
-
-const resolvers = {
-  Query,
-}
-
-const server = new GraphQLServer({
-  typeDefs: './src/schema.graphql',
-  resolvers,
-})
-
-server.start(() => console.log('Server is running on http://localhost:4000'))
-```
-
  
 
 
